@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: luvuno-mqos-backend
+    runtime: python
+    repo: https://github.com/mindtechindustriesai-alt/luvuno-backend
+    plan: free
+    branch: main
+    buildCommand: pip install -r requirements.txt
+    startCommand: python backend.py
+    envVars:
+      - key: DEEPSEEK_API_KEY
+        sync: false
+      - key: IBM_QUANTUM_TOKEN
+        sync: false
+      - key: IBM_QUANTUM_INSTANCE
+        sync: false
+      - key: FIREBASE_PROJECT_ID
+        value: mindflow-ai-education
